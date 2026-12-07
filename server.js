@@ -10,6 +10,9 @@ const PORT = process.env.PORT || 3000;
 // ── TRUST PROXY (required for Railway / reverse proxies) ──
 app.set('trust proxy', 1);
 
+// ── STATIC FILES (social media images, etc.) ─────
+app.use(express.static('public'));
+
 // ── SECURITY ─────────────────────────────────────
 app.use(helmet({
   crossOriginResourcePolicy: { policy: "cross-origin" }
